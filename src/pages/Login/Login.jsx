@@ -1,65 +1,101 @@
-import styles from "./Login.module.css";
-import Container from "@mui/material/Container";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography"; 
-import TextField from '@mui/material/TextField' 
-import { Button } from "@mui/material"; 
-import { Link } from 'react-router-dom' 
-import { useForm } from "react-hook-form"
-import { yupResolver } from "@hookform/resolvers/yup" 
-import {loginSchema} from '../../validations/authSchema' 
+import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import axios from 'axios' 
+import { Alert, Box, Button, Container, TextField, Typography } from '@mui/material'
+import { useForm } from 'react-hook-form'
+import { yupResolver } from '@hookform/resolvers/yup'
+import axios from 'axios'
+import { loginSchema } from '../../validations/authSchema'
 import useAuthStore from '../../store/useAuthStore'
 
+export default function Login() {
+  const navigate = useNavigate()
+  const login = useAuthStore((state) => state.login)
+  const [serverError, setServerError] = useState(null)
 
-export default function Login() { 
-  const navigate = useNavigate();
-  const login = useAuthStore((state) => state.login) 
-    const [serverError, setServerError] = useState(null);
-  const [serverSuccess, setServerSuccess] = useState(false);
-  const {register,handleSubmit,formState: {errors,isSubmitting}} = useForm({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
     resolver: yupResolver(loginSchema),
-  }) 
-  const onSubmit = async (data) => {
-  console.log(data);
-    try {
-    const response = await axios.post('https://knowledgeshop.runasp.net/api/auth/Account/Login', data);
-    setServerSuccess(true);
-    navigate('/');
-  } catch(error) { 
-    console.log(error.response.data);
-    setServerError("Login failed. Please try again."); 
+  })
 
+  const onSubmit = async (formData) => {
+    setServerError(null)
+    try {
+      const response = await axios.post(
+        'https://knowledgeshop.runasp.net/api/auth/Account/Login',
+        formData,
+      )
+      login(response.data.accessToken)
+      navigate('/')
+    } catch (error) {
+      const status = error.response?.status
+      const data = error.response?.data
+      console.log('STATUS:', status)
+      console.log('DATA:', JSON.stringify(data, null, 2))
+
+      const message =
+        data?.message ||
+        (Array.isArray(data?.errors) ? data.errors.join(', ') : null) ||
+        'Login failed. Please try again.'
+
+      setServerError(`${status ?? 'No response'}: ${message}`)
+    }
   }
-  login(response.data.accessToken);
-};
 
   return (
     <main>
       <Container maxWidth="sm">
-        <Box sx={{bgcolor: 'background.paper', p: 4, borderRadius: 2, boxShadow: 3, mt: 8}}>
-          <Typography variant="h4" sx={{textAlign: 'center'}} component="h1" gutterBottom>
+        <Box sx={{ bgcolor: 'background.paper', p: 4, borderRadius: 2, boxShadow: 3, mt: 8 }}>
+          <Typography variant="h4" component="h1" sx={{ textAlign: 'center' }} gutterBottom>
             Welcome To MONO
-          </Typography> 
+          </Typography>
 
-          <Box component={'form'} onSubmit={handleSubmit(onSubmit)}>
-            <TextField label="Email" fullWidth margin="normal" {...register('email')} error={!!errors.email} helperText={errors.email?.message}></TextField> 
-            <TextField label="Password" type="password" fullWidth margin="normal" {...register('password')} error={!!errors.password} helperText={errors.password?.message}></TextField> 
-            
-          <Button  type="submit" fullWidth  variant="contained" sx={{mt: 2, backgroundColor: '#000000', '&:hover': {backgroundColor: '#1c2024'}}}
-          disabled={isSubmitting}>
-            
-            {isSubmitting?"Loading...":"Login"}
-          </Button> 
-          </Box> 
+          {serverError && (
+            <Alert severity="error" sx={{ mt: 2 }}>
+              {serverError}
+            </Alert>
+          )}
 
-          <Typography variant="body2" sx={{textAlign: 'center', mt: 2}}>
+          <Box component="form" onSubmit={handleSubmit(onSubmit)}>
+            <TextField
+              label="Email"
+              fullWidth
+              margin="normal"
+              {...register('email')}
+              error={!!errors.email}
+              helperText={errors.email?.message}
+            />
+            <TextField
+              label="Password"
+              type="password"
+              fullWidth
+              margin="normal"
+              {...register('password')}
+              error={!!errors.password}
+              helperText={errors.password?.message}
+            />
+
+            <Button
+              type="submit"
+              fullWidth
+              variant="contained"
+              disabled={isSubmitting}
+              sx={{ mt: 2, backgroundColor: '#000000', '&:hover': { backgroundColor: '#1c2024' } }}
+            >
+              {isSubmitting ? 'Loading...' : 'Login'}
+            </Button>
+          </Box>
+
+          <Typography variant="body2" sx={{ textAlign: 'center', mt: 2 }}>
             Forgot your password? <Link to="/forgot-password">Click here</Link>
           </Typography>
-        </Box> 
+          <Typography variant="body2" sx={{ textAlign: 'center', mt: 1 }}>
+            Don't have an account? <Link to="/register">Register</Link>
+          </Typography>
+        </Box>
       </Container>
     </main>
-  );
+  )
 }
