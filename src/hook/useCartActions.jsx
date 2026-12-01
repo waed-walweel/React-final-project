@@ -1,13 +1,15 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import axios from 'axios'
-import useAuthStore from '../store/useAuthStore'
+import useAuthStore from '../store/useAuthStore' 
+import { useLanguageStore } from '../store/useLanguageStore'
 
 const BASE = 'https://knowledgeshop.runasp.net/api/Carts'
 
 function useCartMutation(request) {
   const token = useAuthStore((state) => state.token)
+  const { language } = useLanguageStore.getState()
   const queryClient = useQueryClient()
-  const config = { headers: { Authorization: `Bearer ${token}` } }
+  const config = { headers: { Authorization: `Bearer ${token}`, 'Accept-Language': language } }
 
   return useMutation({
     mutationFn: (arg) => request(arg, config),

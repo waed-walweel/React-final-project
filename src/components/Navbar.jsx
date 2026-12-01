@@ -12,8 +12,9 @@ import { useState } from 'react'
 import useAuthStore from '../store/useAuthStore'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
-import useThemeStore from '../store/useThemeStore' 
-import { useLanguageStore } from '../store/languageStore'
+import useThemeStore from '../store/useThemeStore'
+import { useLanguageStore } from '../store/useLanguageStore' 
+import TranslateIcon from '@mui/icons-material/Translate'
 
 const links = [
   { label: 'Home', to: '/' },
@@ -47,7 +48,7 @@ export default function Navbar() {
     navigate('/login')
   }
   const mode = useThemeStore((state) => state.mode)
-  const toggleMode = useThemeStore((state) => state.toggleMode) 
+  const toggleMode = useThemeStore((state) => state.toggleMode)
 
   const language = useLanguageStore((state) => state.language)
   const toggleLanguage = useLanguageStore((state) => state.toggleLanguage)
@@ -68,9 +69,9 @@ export default function Navbar() {
             sx={{ color: 'inherit', textDecoration: 'none', letterSpacing: 2 }}
           >
             MONO
-          </Typography> 
-          <Button onClick={toggleLanguage} color="inherit" sx={{ textTransform: 'none' }}>
-            {language == 'en' ? 'العربية' : 'English'}
+          </Typography>
+          <Button onClick={toggleLanguage} color="inherit" startIcon={<TranslateIcon />}>
+            {language === 'en' ? 'العربية' : 'English'}
           </Button>
 
           <Box
