@@ -1,57 +1,44 @@
-import AppBar from '@mui/material/AppBar'
-import Toolbar from '@mui/material/Toolbar'
-import Container from '@mui/material/Container'
-import Typography from '@mui/material/Typography'
-import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
-import IconButton from '@mui/material/IconButton'
-import InputBase from '@mui/material/InputBase'
-import SearchIcon from '@mui/icons-material/Search'
-import { Link, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
-import useAuthStore from '../store/useAuthStore'
+import { Link, useNavigate } from 'react-router-dom'
+import { AppBar, Box, Button, Container, IconButton, InputBase, Toolbar, Typography } from '@mui/material'
+import SearchIcon from '@mui/icons-material/Search'
+import TranslateIcon from '@mui/icons-material/Translate'
 import DarkModeIcon from '@mui/icons-material/DarkMode'
 import LightModeIcon from '@mui/icons-material/LightMode'
+import useAuthStore from '../store/useAuthStore'
 import useThemeStore from '../store/useThemeStore'
-import { useLanguageStore } from '../store/useLanguageStore' 
-import TranslateIcon from '@mui/icons-material/Translate'
+import { useLanguageStore } from '../store/useLanguageStore'
+import useT from '../i18n/useT'
 
 const links = [
-  { label: 'Home', to: '/' },
-  { label: 'Categories', to: '/categories' },
-  { label: 'Products', to: '/products' },
-  { label: 'Cart', to: '/cart' },
+  { key: 'home', to: '/' },
+  { key: 'categories', to: '/categories' },
+  { key: 'products', to: '/products' },
+  { key: 'cart', to: '/cart' },
 ]
 
-const blackButton = {
-  bgcolor: 'text.primary',
-  color: 'background.default',
-  '&:hover': { bgcolor: 'text.secondary' },
-}
-
 export default function Navbar() {
-  const [search, setSearch] = useState('')
+  const t = useT()
   const navigate = useNavigate()
+  const [search, setSearch] = useState('')
+
   const token = useAuthStore((state) => state.token)
   const logout = useAuthStore((state) => state.logout)
+  const mode = useThemeStore((state) => state.mode)
+  const toggleMode = useThemeStore((state) => state.toggleMode)
+  const language = useLanguageStore((state) => state.language)
+  const toggleLanguage = useLanguageStore((state) => state.toggleLanguage)
 
   const handleSearch = (e) => {
     e.preventDefault()
     const value = search.trim()
-    if (value) {
-      navigate(`/products?search=${encodeURIComponent(value)}`)
-    }
+    if (value) navigate(`/products?search=${encodeURIComponent(value)}`)
   }
 
   const handleLogout = () => {
     logout()
     navigate('/login')
   }
-  const mode = useThemeStore((state) => state.mode)
-  const toggleMode = useThemeStore((state) => state.toggleMode)
-
-  const language = useLanguageStore((state) => state.language)
-  const toggleLanguage = useLanguageStore((state) => state.toggleLanguage)
 
   return (
     <AppBar
@@ -60,7 +47,7 @@ export default function Navbar() {
       sx={{ bgcolor: 'background.paper', color: 'text.primary', borderBottom: 1, borderColor: 'divider' }}
     >
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ justifyContent: 'space-between' }}>
+        <Toolbar disableGutters sx={{ justifyContent: 'space-between', gap: 2 }}>
           <Typography
             variant="h5"
             component={Link}
@@ -70,16 +57,15 @@ export default function Navbar() {
           >
             MONO
           </Typography>
-          <Button onClick={toggleLanguage} color="inherit" startIcon={<TranslateIcon />}>
-            {language === 'en' ? 'العربية' : 'English'}
-          </Button>
 
           <Box
             component="form"
             onSubmit={handleSearch}
             sx={{
-              display: 'flex',
+              display: { xs: 'none', md: 'flex' },
               alignItems: 'center',
+              flexGrow: 1,
+              maxWidth: 360,
               border: 1,
               borderColor: 'text.primary',
               borderRadius: 5,
@@ -87,34 +73,35 @@ export default function Navbar() {
             }}
           >
             <InputBase
-              placeholder="Search products..."
+              placeholder={t('searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               sx={{ flexGrow: 1 }}
             />
-            <IconButton type="submit" size="small">
+            <IconButton type="submit" size="small" color="inherit">
               <SearchIcon />
             </IconButton>
           </Box>
 
-          <Box sx={{ display: 'flex', gap: 1 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
             {links.map((link) => (
               <Button key={link.to} component={Link} to={link.to} color="inherit">
-                {link.label}
+                {t(link.key)}
               </Button>
             ))}
-            <IconButton onClick={toggleMode} color="inherit" aria-label="toggle dark mode">
+
+            <IconButton onClick={toggleMode} color="inherit">
               {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
             </IconButton>
 
+            <Button onClick={toggleLanguage} color="inherit" startIcon={<TranslateIcon />}>
+              {language === 'en' ? 'العربية' : 'English'}
+            </Button>
+
             {token ? (
-              <Button variant="contained" onClick={handleLogout} sx={blackButton}>
-                Logout
-              </Button>
+              <Button variant="contained" onClick={handleLogout}>{t('logout')}</Button>
             ) : (
-              <Button component={Link} to="/login" variant="contained" sx={blackButton}>
-                Login
-              </Button>
+              <Button variant="contained" component={Link} to="/login">{t('login')}</Button>
             )}
           </Box>
         </Toolbar>
@@ -122,4 +109,3 @@ export default function Navbar() {
     </AppBar>
   )
 }
-
