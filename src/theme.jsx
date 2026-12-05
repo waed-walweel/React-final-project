@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles'
+import { createTheme , responsiveFontSizes  } from '@mui/material/styles'
 
 const palettes = {
   light: {
@@ -15,8 +15,10 @@ const palettes = {
   },
 }
 
-export const getTheme = (mode) =>
+export const getTheme = (mode ,dir = 'ltr' ) =>
+   responsiveFontSizes(
   createTheme({
+    direction: dir,
     palette: { mode, ...palettes[mode] },
 
     shape: { borderRadius: 8 },
@@ -54,4 +56,5 @@ export const getTheme = (mode) =>
         },
       },
     },
-  })
+  }) 
+)
