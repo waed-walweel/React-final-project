@@ -41,4 +41,13 @@ export const newPasswordSchema = Yup.object({
   confirmPassword: Yup.string()
     .required('Please confirm your password')
     .oneOf([Yup.ref('newPassword')], 'Passwords do not match'),
+}) 
+
+export const profileSchema = Yup.object({
+  firstName: Yup.string().required('firstNameRequired'),
+  lastName: Yup.string().required('lastNameRequired'),
+  email: Yup.string().email('emailInvalid').required('emailRequired'),
+  phone: Yup.string().required('phoneRequired'),
+  dob: Yup.string().required('dobRequired'),
+  currency: Yup.string().required(),
 })

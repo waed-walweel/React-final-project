@@ -15,7 +15,9 @@ const links = [
   { key: 'categories', to: '/categories' },
   { key: 'products', to: '/products' },
   { key: 'cart', to: '/cart' },
-]
+] 
+
+
 
 export default function Navbar() {
   const t = useT()
@@ -23,7 +25,8 @@ export default function Navbar() {
   const [search, setSearch] = useState('')
 
   const token = useAuthStore((state) => state.token)
-  const logout = useAuthStore((state) => state.logout)
+  const logout = useAuthStore((state) => state.logout) 
+  const navLinks = token ? [...links, { key: 'profile', to: '/profile' }] : links
   const mode = useThemeStore((state) => state.mode)
   const toggleMode = useThemeStore((state) => state.toggleMode)
   const language = useLanguageStore((state) => state.language)
@@ -84,7 +87,7 @@ export default function Navbar() {
           </Box>
 
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-            {links.map((link) => (
+            {navLinks.map((link) => (
               <Button key={link.to} component={Link} to={link.to} color="inherit">
                 {t(link.key)}
               </Button>
