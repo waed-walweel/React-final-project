@@ -5,6 +5,8 @@ import useAuthStore from '../../store/useAuthStore'
 import useGuestCartStore from '../../store/useGuestCartStore'
 import useGetItemCart from '../../hook/useGetItemCart'
 import { useUpdateQty, useRemoveItem, useClearCart } from '../../hook/useCartActions'
+import { useNavigate } from 'react-router-dom' 
+import useT from '../../i18n/useT'
 
 export default function Cart() {
   const token = useAuthStore((state) => state.token)
@@ -13,6 +15,15 @@ export default function Cart() {
   const updateQty = useUpdateQty()
   const removeItem = useRemoveItem()
   const clearCart = useClearCart()
+  const navigate = useNavigate()
+  const t = useT()
+  const handleCheckout = () => {
+    if (!token) {
+      navigate('/login')
+      return
+    }
+    navigate('/checkout')
+  }
 
   if (token && isLoading) {
     return <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}><CircularProgress color="inherit" /></Box>
@@ -78,6 +89,19 @@ export default function Cart() {
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 4 }}>
           <Button color="inherit" onClick={clear}>Clear cart</Button>
           <Typography variant="h6" fontWeight="bold">Total: ${total}</Typography>
+        </Box>
+      )}
+
+      {items.length > 0 && (
+        <Box sx={{ mt: 4 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+            <Button color="inherit" onClick={clear}>{t('clearCart')}</Button>
+            <Typography variant="h6">{t('total')}: ${total}</Typography>
+          </Box>
+
+          <Button fullWidth size="large" variant="contained" onClick={handleCheckout}>
+            {t('proceedCheckout')}
+          </Button>
         </Box>
       )}
     </Container>

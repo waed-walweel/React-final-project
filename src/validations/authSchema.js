@@ -50,4 +50,13 @@ export const profileSchema = Yup.object({
   phone: Yup.string().required('phoneRequired'),
   dob: Yup.string().required('dobRequired'),
   currency: Yup.string().required(),
+}) 
+
+export const checkoutSchema = Yup.object({
+  fullName: Yup.string().required('coFullNameRequired'),
+  phone: Yup.string().required('phoneRequired').matches(/^05\d{8}$/, 'phoneInvalid'),
+  city: Yup.string().required('coCityRequired'),
+  address: Yup.string().required('coAddressRequired'),
+  notes: Yup.string(),
+  paymentMethod: Yup.string().oneOf(['cash', 'visa']).required(),
 })

@@ -9,7 +9,8 @@ import Categories from './components/Categories/Categories'
 import Products from './pages/Products/Products'
 import ProductDetails from './pages/ProductDetails/ProductDetails'
 import Cart from './pages/Cart/Cart'
-import Profile from './pages/Profile/Profile'
+import Profile from './pages/Profile/Profile' 
+import Checkout from './pages/Checkout/Checkout'
 
 function App() {
   return (
@@ -22,7 +23,8 @@ function App() {
          <Route path="/products" element={<Products />} /> 
          <Route path="/products/:id" element={<ProductDetails />} />
          <Route path="/cart" element={<Cart />} /> 
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/profile" element={<Profile />} /> 
+        <Route path="/checkout" element={<Checkout />} />
       </Route>
 
       <Route element={<AuthLayout />}>
