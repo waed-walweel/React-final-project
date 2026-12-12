@@ -33,7 +33,7 @@ export default function DisciplinesSection({ query }) {
             const Icon = icons[index % icons.length]
             return (
               <Box key={category.id} sx={{ bgcolor: 'background.paper', borderRadius: 2, overflow: 'hidden' }}>
-                <CardActionArea component={Link} to="/products" sx={{ p: 1.5 }}>
+                <CardActionArea component={Link} to={`/products?category=${category.id}`} sx={{ p: 1.5 }}>
                   <Box sx={{ aspectRatio: '1 / 1', bgcolor: 'action.selected', borderRadius: 1.5, display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 1.5 }}>
                     <Icon sx={{ fontSize: 56 }} color="action" />
                   </Box>

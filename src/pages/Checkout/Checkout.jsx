@@ -7,7 +7,7 @@ import {
 import { Controller, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
-
+import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined'
 import { checkoutSchema } from '../../validations/authSchema'
 import useAuthStore from '../../store/useAuthStore'
 import useGetItemCart from '../../hook/useGetItemCart'
@@ -51,15 +51,15 @@ export default function Checkout() {
 
   if (done) {
     return (
-      <Container maxWidth="sm" sx={{ py: 10, textAlign: 'center' }}>
-        <CheckCircleOutlineIcon sx={{ fontSize: 72 }} />
-        <Typography variant="h4" sx={{ mt: 2 }}>{t('orderPlaced')}</Typography>
-        <Typography color="text.secondary" sx={{ mt: 1, mb: 4 }}>{t('orderPlacedText')}</Typography>
-        <Box sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 2 }}>
-          <Button component={Link} to="/profile" variant="contained">{t('viewOrders')}</Button>
-          <Button component={Link} to="/products" color="inherit">{t('continueShopping')}</Button>
-        </Box>
-      </Container>
+       <Container maxWidth="sm" sx={{ py: 10, textAlign: 'center' }}>
+      <CheckCircleOutlinedIcon sx={{ fontSize: 72 }} />
+      <Typography variant="h4" sx={{ mt: 2 }}>{t('orderPlaced')}</Typography>
+      <Typography color="text.secondary" sx={{ mt: 1, mb: 4 }}>{t('orderPlacedText')}</Typography>
+      <Box sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 2 }}>
+        <Button component={Link} to="/profile" variant="contained">{t('viewOrders')}</Button>
+        <Button component={Link} to="/products" color="inherit">{t('continueShopping')}</Button>
+      </Box>
+    </Container>
     )
   }
 
@@ -72,23 +72,22 @@ export default function Checkout() {
     )
   }
 
-  const onSubmit = (values) => {
-    setServerError(null)
-    checkout.mutate(values, {
-      onSuccess: (response) => {
-        // لو الدفع بالفيزا وراجع رابط صفحة دفع، حوّل المستخدم له (تخمين)
-        const payUrl = response?.url ?? response?.response?.url
-        if (values.paymentMethod === 'visa' && payUrl) {
-          window.location.href = payUrl
-          return
-        }
-        setDone(true)
-      },
-      onError: (error) => {
-        setServerError(error.response?.data?.message || t('checkoutFailed'))
-      },
-    })
-  }
+ const onSubmit = (values) => {
+  setServerError(null)
+  checkout.mutate(values, {
+    onSuccess: (response) => {
+      const payUrl = response?.url ?? response?.response?.url
+      if (values.paymentMethod === 'visa' && payUrl) {
+        window.location.href = payUrl
+        return
+      }
+      setDone(true)
+    },
+    onError: (error) => {
+      setServerError(error.response?.data?.message || t('checkoutFailed'))
+    },
+  })
+}
 
   const err = (name) => ({ error: !!errors[name], helperText: errors[name] && t(errors[name].message) })
 
@@ -101,7 +100,7 @@ export default function Checkout() {
         onSubmit={handleSubmit(onSubmit)}
         sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr' }, gap: 4, alignItems: 'start' }}
       >
-        {/* يمين: البيانات وطريقة الدفع */}
+     
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Box sx={panel}>
             <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>{t('shippingDetails')}</Typography>

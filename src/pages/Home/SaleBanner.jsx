@@ -21,7 +21,7 @@ export default function SaleBanner() {
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
-      /* ignore */
+    
     }
   }
 

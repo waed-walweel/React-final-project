@@ -40,15 +40,15 @@ export default function Categories() {
         {data.data.map((category) => (
           <Card key={category.id} variant="outlined" sx={{ borderRadius: 3 }}>
             <CardActionArea
-              component={Link}
-              to={`/products?category=${category.id}`}
-              sx={{ p: 4, textAlign: 'center' }}
-            >
+              component={Link} to={`/products?category=${category.id}`} sx={{ p: 4, textAlign: 'center' }}>
+            
               <Typography variant="h6">{category.name}</Typography>
             </CardActionArea>
           </Card>
         ))}
-      </Box>
+      </Box> 
+
+      
     </Container>
   )
 }

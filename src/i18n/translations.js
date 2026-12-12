@@ -129,6 +129,9 @@ const translations = {
     viewOrders: 'View my orders', continueShopping: 'Continue shopping',
     checkoutFailed: 'Could not place the order. Please try again.', emptyCartCheckout: 'Your cart is empty, add some items first.',
     coFullNameRequired: 'Full name is required', coCityRequired: 'City is required', coAddressRequired: 'Address is required',
+    allCategories: 'All categories', filteringBy: 'Category',
+    orderPlaced: 'Thank you!',
+    orderPlacedText: 'Your order has been placed and will arrive soon.',
   },
 
   ar: {
@@ -251,7 +254,11 @@ const translations = {
     orderPlaced: 'تم تأكيد طلبك بنجاح!', orderPlacedText: 'شكراً لشرائك. يمكنك متابعة طلبك من ملفك الشخصي.',
     viewOrders: 'عرض طلباتي', continueShopping: 'متابعة التسوق',
     checkoutFailed: 'تعذّر إرسال الطلب. حاول مرة أخرى.', emptyCartCheckout: 'سلتك فارغة، أضف منتجات أولاً.',
-    coFullNameRequired: 'الاسم الكامل مطلوب', coCityRequired: 'المدينة مطلوبة', coAddressRequired: 'العنوان مطلوب'
+    coFullNameRequired: 'الاسم الكامل مطلوب', coCityRequired: 'المدينة مطلوبة', coAddressRequired: 'العنوان مطلوب',
+    allCategories: 'كل التصنيفات', filteringBy: 'التصنيف',
+
+    orderPlaced: 'شكراً لك!',
+    orderPlacedText: 'تم استلام طلبك وسيصل قريباً.',
   },
 
 }
