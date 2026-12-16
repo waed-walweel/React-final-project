@@ -132,6 +132,8 @@ const translations = {
     allCategories: 'All categories', filteringBy: 'Category',
     orderPlaced: 'Thank you!',
     orderPlacedText: 'Your order has been placed and will arrive soon.',
+    dealsTitle: 'Hot Deals', newArrivalsTitle: 'New Arrivals', bestSellersTitle: 'Best Sellers',
+    topRatedTitle: 'Top Rated', viewAll: 'View All', itemsCount: 'items', offLabel: 'OFF', learnMore: 'Shop now',
   },
 
   ar: {
@@ -259,6 +261,9 @@ const translations = {
 
     orderPlaced: 'شكراً لك!',
     orderPlacedText: 'تم استلام طلبك وسيصل قريباً.',
+
+    dealsTitle: 'عروض ساخنة', newArrivalsTitle: 'وصل حديثاً', bestSellersTitle: 'الأكثر مبيعاً',
+    topRatedTitle: 'الأعلى تقييماً', viewAll: 'عرض الكل', itemsCount: 'منتج', offLabel: 'خصم', learnMore: 'تسوّق الآن',
   },
 
 }
