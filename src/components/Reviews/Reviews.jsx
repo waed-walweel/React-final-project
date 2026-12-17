@@ -1,8 +1,9 @@
 import { Box, Divider, Rating, Typography } from '@mui/material'
 import { useLanguageStore } from '../../store/useLanguageStore'
 import useT from '../../i18n/useT'
+import ReviewForm from './ReviewForm'
 
-export default function Reviews({ reviews = [] }) {
+export default function Reviews({ reviews = [], productId }) {
   const t = useT()
   const language = useLanguageStore((state) => state.language)
   const locale = language === 'ar' ? 'ar' : 'en-US'
@@ -15,9 +16,9 @@ export default function Reviews({ reviews = [] }) {
         {t('reviews')} ({reviews.length})
       </Typography>
 
-      {reviews.length === 0 && (
-        <Typography color="text.secondary">{t('noReviews')}</Typography>
-      )}
+      <ReviewForm productId={productId} />
+
+      {reviews.length === 0 && <Typography color="text.secondary">{t('noReviews')}</Typography>}
 
       {reviews.map((review, index) => (
         <Box key={index} sx={{ mb: 3 }}>
@@ -26,11 +27,7 @@ export default function Reviews({ reviews = [] }) {
             <Rating value={review.rating ?? 0} readOnly size="small" />
             {review.createdAt && (
               <Typography variant="caption" color="text.secondary">
-                {new Date(review.createdAt).toLocaleDateString(locale, {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
+                {new Date(review.createdAt).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })}
               </Typography>
             )}
           </Box>

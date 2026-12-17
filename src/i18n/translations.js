@@ -134,6 +134,23 @@ const translations = {
     orderPlacedText: 'Your order has been placed and will arrive soon.',
     dealsTitle: 'Hot Deals', newArrivalsTitle: 'New Arrivals', bestSellersTitle: 'Best Sellers',
     topRatedTitle: 'Top Rated', viewAll: 'View All', itemsCount: 'items', offLabel: 'OFF', learnMore: 'Shop now',
+    banner1Title: 'Latest Smartphones', banner1Subtitle: 'Up to 12% off on top brands',
+    banner2Title: 'Laptops for Work & Study', banner2Subtitle: 'MacBook, Dell, Lenovo and more',
+    banner3Title: 'Step Into Style', banner3Subtitle: 'Sneakers, boots and more',
+    banner4Title: 'Smart Home Appliances', banner4Subtitle: 'Make everyday life easier',
+    saleBannerTag: 'LIMITED OFFER',
+    saleBannerTitle: 'Mid-Season Sale: Up to 40% Off',
+    saleBannerText: 'Discover selected products at special prices for a limited time. Offer ends when stock runs out.',
+
+    writeReview: 'Write a review', yourRating: 'Your rating', yourComment: 'Your comment',
+    submitReview: 'Submit review', submitting: 'Submitting...',
+    reviewThanks: 'Thank you! Your review has been added.',
+    reviewFailed: 'Could not add your review. Please try again.',
+    loginToReview: 'Login to write a review',
+    ratingRequired: 'Please choose a rating', commentRequired: 'Please write a comment', 
+    buyToReview: 'Only customers who purchased this product can write a review.',
+
+
   },
 
   ar: {
@@ -264,6 +281,24 @@ const translations = {
 
     dealsTitle: 'عروض ساخنة', newArrivalsTitle: 'وصل حديثاً', bestSellersTitle: 'الأكثر مبيعاً',
     topRatedTitle: 'الأعلى تقييماً', viewAll: 'عرض الكل', itemsCount: 'منتج', offLabel: 'خصم', learnMore: 'تسوّق الآن',
+
+
+    banner1Title: 'أحدث الهواتف الذكية', banner1Subtitle: 'خصم يصل إلى 12% على أفضل الماركات',
+    banner2Title: 'لابتوبات للعمل والدراسة', banner2Subtitle: 'ماك بوك وديل ولينوفو وغيرها',
+    banner3Title: 'خطوة نحو الأناقة', banner3Subtitle: 'أحذية رياضية وبوت والمزيد',
+    banner4Title: 'أجهزة منزلية ذكية', banner4Subtitle: 'اجعل حياتك اليومية أسهل',
+    saleBannerTag: 'عرض محدود',
+    saleBannerTitle: 'تخفيضات منتصف الموسم: خصم حتى 40%',
+    saleBannerText: 'اكتشف منتجات مختارة بأسعار مميزة لفترة محدودة. ينتهي العرض عند نفاد المخزون.',
+
+
+    writeReview: 'اكتب تقييماً', yourRating: 'تقييمك', yourComment: 'تعليقك',
+    submitReview: 'إرسال التقييم', submitting: 'جاري الإرسال...',
+    reviewThanks: 'شكراً لك! تمت إضافة تقييمك.',
+    reviewFailed: 'تعذّر إضافة تقييمك. حاول مرة أخرى.',
+    loginToReview: 'سجّل الدخول لكتابة تقييم',
+    ratingRequired: 'يرجى اختيار تقييم', commentRequired: 'يرجى كتابة تعليق', 
+    buyToReview: 'فقط من اشترى هذا المنتج يمكنه كتابة تقييم.',
   },
 
 }

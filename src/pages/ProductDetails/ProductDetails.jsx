@@ -98,7 +98,7 @@ export default function ProductDetails() {
         </Box>
       </Box>
 
-      <Reviews reviews={reviews} />
+      <Reviews reviews={reviews} productId={product.id} />
     </Container>
   )
 }

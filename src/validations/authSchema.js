@@ -59,4 +59,11 @@ export const checkoutSchema = Yup.object({
   address: Yup.string().required('coAddressRequired'),
   notes: Yup.string(),
   paymentMethod: Yup.string().oneOf(['cash', 'visa']).required(),
+}) 
+
+
+
+export const reviewSchema = Yup.object({
+  rating: Yup.number().typeError('ratingRequired').min(1, 'ratingRequired').required('ratingRequired'),
+  comment: Yup.string().trim().required('commentRequired'),
 })
