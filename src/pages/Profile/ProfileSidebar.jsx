@@ -11,13 +11,13 @@ import useT from '../../i18n/useT'
 
 export const tabs = [
  { key: 'info', label: 'personalInfo', icon: PersonOutlinedIcon },
-  { key: 'orders', label: 'myOrders', icon: ShoppingBagOutlinedIcon, badge: 2 },
+  { key: 'orders', label: 'myOrders', icon: ShoppingBagOutlinedIcon},
   { key: 'addresses', label: 'addresses', icon: LocationOnOutlinedIcon },
   { key: 'payment', label: 'paymentMethods', icon: CreditCardOutlinedIcon },
   { key: 'security', label: 'securityPassword', icon: LockOutlinedIcon },
 ]
 
-export default function ProfileSidebar({ tab, onChange, onSignOut }) {
+export default function ProfileSidebar({ tab, onChange, onSignOut, ordersCount = 0 }) {
   const t = useT()
   const theme = useTheme()
   const rtl = theme.direction === 'rtl'
@@ -26,7 +26,7 @@ export default function ProfileSidebar({ tab, onChange, onSignOut }) {
     <>
       <Box sx={{ display: { xs: 'block', md: 'none' }, bgcolor: 'background.paper', borderRadius: 2 }}>
         <Tabs value={tab} onChange={(_, v) => onChange(v)} variant="scrollable" scrollButtons="auto" textColor="inherit"
-          TabIndicatorProps={{ sx: { bgcolor: 'text.primary' } }}>
+          slotProps={{ sx: { bgcolor: 'text.primary' } }}>
           {tabs.map((item) => (
             <Tab key={item.key} value={item.key} label={t(item.label)} />
           ))}
@@ -54,7 +54,7 @@ export default function ProfileSidebar({ tab, onChange, onSignOut }) {
                 }}
               >
                 <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}><Icon fontSize="small" /></ListItemIcon>
-                <ListItemText primary={t(item.label)} primaryTypographyProps={{ fontWeight: 600, fontSize: 14 }} />
+                <ListItemText primary={t(item.label)} slotProps={{ fontWeight: 600, fontSize: 14 }} />
                 {selected && <ChevronRightIcon fontSize="small" sx={{ transform: rtl ? 'scaleX(-1)' : 'none' }} />}
                 {!selected && item.badge && (
                   <Box sx={{ bgcolor: 'action.selected', borderRadius: 5, px: 1, fontSize: 12, fontWeight: 700 }}>
@@ -69,7 +69,7 @@ export default function ProfileSidebar({ tab, onChange, onSignOut }) {
         <Box sx={{ borderTop: 1, borderColor: 'divider', mt: 1, pt: 1 }}>
           <ListItemButton onClick={onSignOut} sx={{ borderRadius: 1, color: 'error.main' }}>
             <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}><LogoutIcon fontSize="small" /></ListItemIcon>
-            <ListItemText primary={t('signOut')} primaryTypographyProps={{ fontWeight: 600, fontSize: 14 }} />
+            <ListItemText primary={t('signOut')} slotProps={{ fontWeight: 600, fontSize: 14 }} />
           </ListItemButton>
         </Box>
 

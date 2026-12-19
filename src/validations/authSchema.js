@@ -44,12 +44,9 @@ export const newPasswordSchema = Yup.object({
 }) 
 
 export const profileSchema = Yup.object({
-  firstName: Yup.string().required('firstNameRequired'),
-  lastName: Yup.string().required('lastNameRequired'),
-  email: Yup.string().email('emailInvalid').required('emailRequired'),
-  phone: Yup.string().required('phoneRequired'),
-  dob: Yup.string().required('dobRequired'),
-  currency: Yup.string().required(),
+  fullName: Yup.string().required('fullNameRequired').min(3, 'min3'),
+  userName: Yup.string().required('userNameRequired').min(3, 'min3'),
+  phone: Yup.string().required('phoneRequired').matches(/^05\d{8}$/, 'phoneInvalid'),
 }) 
 
 export const checkoutSchema = Yup.object({

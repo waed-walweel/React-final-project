@@ -148,7 +148,10 @@ const translations = {
     reviewFailed: 'Could not add your review. Please try again.',
     loginToReview: 'Login to write a review',
     ratingRequired: 'Please choose a rating', commentRequired: 'Please write a comment', 
-    buyToReview: 'Only customers who purchased this product can write a review.',
+    buyToReview: 'Only customers who purchased this product can write a review.', 
+    pending: 'Pending', noOrdersYet: 'You have no orders yet.', accountInfo: 'Account information', 
+
+    orderNumber: 'Order number',
 
 
   },
@@ -298,7 +301,11 @@ const translations = {
     reviewFailed: 'تعذّر إضافة تقييمك. حاول مرة أخرى.',
     loginToReview: 'سجّل الدخول لكتابة تقييم',
     ratingRequired: 'يرجى اختيار تقييم', commentRequired: 'يرجى كتابة تعليق', 
-    buyToReview: 'فقط من اشترى هذا المنتج يمكنه كتابة تقييم.',
+    buyToReview: 'فقط من اشترى هذا المنتج يمكنه كتابة تقييم.', 
+
+    pending: 'قيد المعالجة', noOrdersYet: 'ليس لديك طلبات بعد.', accountInfo: 'معلومات الحساب', 
+
+    orderNumber: 'رقم الطلب',
   },
 
 }

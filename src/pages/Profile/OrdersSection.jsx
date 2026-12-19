@@ -1,10 +1,6 @@
 import { useState } from 'react'
-import { Box, Button, LinearProgress, Typography } from '@mui/material'
+import { Alert, Box, Button, CircularProgress, Typography } from '@mui/material'
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined'
-import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined'
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined'
-import FlightTakeoffIcon from '@mui/icons-material/FlightTakeoff'
 import { useLanguageStore } from '../../store/useLanguageStore'
 import useT from '../../i18n/useT'
 
@@ -13,28 +9,31 @@ const caption = { letterSpacing: 1, textTransform: 'uppercase' }
 
 function StatusBadge({ status }) {
   const t = useT()
-  const delivered = status === 'delivered'
+  const labels = { delivered: 'delivered', transit: 'inTransit', pending: 'pending' }
+  const filled = status === 'delivered'
+
   return (
     <Box
       sx={{
-        bgcolor: delivered ? 'text.primary' : 'action.selected',
-        color: delivered ? 'background.default' : 'text.primary',
+        bgcolor: filled ? 'text.primary' : 'action.selected',
+        color: filled ? 'background.default' : 'text.primary',
         px: 1.5, py: 0.4, borderRadius: 5, fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap',
       }}
     >
-      ● {t(delivered ? 'delivered' : 'inTransit')}
+      ● {t(labels[status])}
     </Box>
   )
 }
 
-function OrderCard({ order, lang, locale }) {
+function OrderCard({ order, locale }) {
   const t = useT()
-  const date = (value, opts) => new Date(value).toLocaleDateString(locale, opts)
   const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'USD' }).format(order.total)
+  const date = order.date
+    ? new Date(order.date).toLocaleDateString(locale, { year: 'numeric', month: 'long', day: '2-digit' })
+    : '—'
 
   return (
     <Box sx={{ bgcolor: 'background.paper', borderRadius: 2, overflow: 'hidden', mb: 3 }}>
-   
       <Box sx={{ bgcolor: 'action.hover', p: { xs: 2, md: 3 }, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: { xs: 2, md: 4 } }}>
           <Box>
@@ -43,7 +42,7 @@ function OrderCard({ order, lang, locale }) {
           </Box>
           <Box>
             <Typography variant="caption" color="text.secondary" sx={caption}>{t('placedOn')}</Typography>
-            <Typography fontWeight="600">{date(order.date, { year: 'numeric', month: 'long', day: '2-digit' })}</Typography>
+            <Typography fontWeight="600">{date}</Typography>
           </Box>
           <Box>
             <Typography variant="caption" color="text.secondary" sx={caption}>{t('totalValue')}</Typography>
@@ -53,76 +52,33 @@ function OrderCard({ order, lang, locale }) {
         <StatusBadge status={order.status} />
       </Box>
 
-      
-      <Box sx={{ p: { xs: 2, md: 3 }, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 2 }}>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+      {order.items.length > 0 && (
+        <Box sx={{ p: { xs: 2, md: 3 }, display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
           {order.items.map((item) => (
             <Box key={item.id} sx={{ bgcolor: 'action.hover', borderRadius: 1, p: 1, pe: 2, display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Box sx={{ width: 56, height: 56, bgcolor: 'action.selected', borderRadius: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Inventory2OutlinedIcon color="action" />
+              <Box sx={{ width: 56, height: 56, bgcolor: 'action.selected', borderRadius: 1, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                {item.image ? (
+                  <Box component="img" src={item.image} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                ) : (
+                  <Inventory2OutlinedIcon color="action" />
+                )}
               </Box>
               <Box>
-                <Typography variant="body2" fontWeight="bold">{item.name[lang]}</Typography>
-                <Typography variant="caption" color="text.secondary">
-                  {t('qty')}: {pad(item.qty)} • {item.variant[lang]}
-                </Typography>
+                <Typography variant="body2" fontWeight="bold">{item.name}</Typography>
+                <Typography variant="caption" color="text.secondary">{t('qty')}: {pad(item.qty)}</Typography>
               </Box>
             </Box>
           ))}
-        </Box>
-
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-          <Button size="small" color="inherit" variant="outlined" startIcon={<ReceiptLongOutlinedIcon />}>
-            {t('invoicePdf')}
-          </Button>
-          {order.status === 'transit' && (
-            <Button size="small" variant="contained" startIcon={<LocalShippingOutlinedIcon />}>
-              {t('trackPackage')}
-            </Button>
-          )}
-          <Button size="small" color="inherit" variant="outlined" startIcon={<VisibilityOutlinedIcon />}>
-            {t('viewOrderDetails')}
-          </Button>
-        </Box>
-      </Box>
-
-    
-      {order.status === 'delivered' && order.note && (
-        <Box sx={{ bgcolor: 'action.hover', px: { xs: 2, md: 3 }, py: 1, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, color: 'text.secondary' }}>
-            <LocalShippingOutlinedIcon fontSize="small" />
-            <Typography variant="caption">{order.note[lang]}</Typography>
-          </Box>
-          {order.signedAt && (
-            <Typography variant="caption" color="text.secondary">
-              {t('signed')} {new Date(order.signedAt).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })}
-            </Typography>
-          )}
-        </Box>
-      )}
-
-      {order.status === 'transit' && (
-        <Box sx={{ bgcolor: 'action.hover', px: { xs: 2, md: 3 }, py: 1.5 }}>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 1, mb: 1 }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-              <FlightTakeoffIcon fontSize="small" />
-              <Typography variant="caption">{order.route[lang]}</Typography>
-            </Box>
-            <Typography variant="caption" fontWeight="bold">
-              {t('estDelivery')}: {date(order.eta, { year: 'numeric', month: 'short', day: '2-digit' })}
-            </Typography>
-          </Box>
-          <LinearProgress variant="determinate" value={order.progress} color="inherit" sx={{ height: 6, borderRadius: 3 }} />
         </Box>
       )}
     </Box>
   )
 }
 
-export default function OrdersSection({ orders }) {
+export default function OrdersSection({ orders = [], isLoading, isError }) {
   const t = useT()
-  const lang = useLanguageStore((state) => state.language)
-  const locale = lang === 'ar' ? 'ar' : 'en-US'
+  const language = useLanguageStore((state) => state.language)
+  const locale = language === 'ar' ? 'ar' : 'en-US'
   const [filter, setFilter] = useState('all')
 
   const filters = [
@@ -157,9 +113,13 @@ export default function OrdersSection({ orders }) {
         </Box>
       </Box>
 
-      {visible.length === 0 && <Typography color="text.secondary">{t('noOrdersFilter')}</Typography>}
+      {isLoading && <Box sx={{ textAlign: 'center', py: 4 }}><CircularProgress color="inherit" /></Box>}
+      {isError && <Alert severity="error">{t('loadFailed')}</Alert>}
+      {!isLoading && !isError && orders.length === 0 && <Typography color="text.secondary">{t('noOrdersYet')}</Typography>}
+      {!isLoading && orders.length > 0 && visible.length === 0 && <Typography color="text.secondary">{t('noOrdersFilter')}</Typography>}
+
       {visible.map((order) => (
-        <OrderCard key={order.id} order={order} lang={lang} locale={locale} />
+        <OrderCard key={order.id} order={order} locale={locale} />
       ))}
     </Box>
   )

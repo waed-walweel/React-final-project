@@ -18,7 +18,6 @@ export default function Products() {
   const categoryId = searchParams.get('category')
   const search = (searchParams.get('search') ?? '').toLowerCase()
 
-  // ارجع للصفحة الأولى لما يتغير التصنيف
   useEffect(() => {
     setPage(1)
   }, [categoryId])

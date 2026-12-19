@@ -13,7 +13,7 @@ export default function useMyOrders() {
       const { data } = await axios.get(ORDERS_URL, {
         headers: { Authorization: `Bearer ${token}` },
       })
-      console.log('ORDERS:', JSON.stringify(data, null, 2)) // احذفه بعد ما نتأكد من الشكل
+      console.log('ORDERS:', JSON.stringify(data, null, 2)) 
       return data.response ?? data
     },
     enabled: !!token,

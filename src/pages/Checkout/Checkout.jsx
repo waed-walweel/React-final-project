@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import {
   Alert, Box, Button, CircularProgress, Container, Divider, FormControlLabel,
   Radio, RadioGroup, TextField, Typography,
@@ -18,11 +18,12 @@ const panel = { bgcolor: 'background.paper', borderRadius: 2, p: { xs: 2.5, md: 
 
 export default function Checkout() {
   const t = useT()
-  const navigate = useNavigate()
   const token = useAuthStore((state) => state.token)
   const { data, isLoading, isError } = useGetItemCart()
   const checkout = useCheckout()
+
   const [done, setDone] = useState(false)
+  const [orderId, setOrderId] = useState(null)
   const [serverError, setServerError] = useState(null)
 
   const { register, handleSubmit, control, formState: { errors } } = useForm({
@@ -39,6 +40,30 @@ export default function Checkout() {
     )
   }
 
+  if (done) {
+    return (
+      <Container maxWidth="sm" sx={{ py: 10, textAlign: 'center' }}>
+        <CheckCircleOutlinedIcon sx={{ fontSize: 72 }} />
+        <Typography variant="h4" sx={{ mt: 2 }}>{t('orderPlaced')}</Typography>
+        <Typography color="text.secondary" sx={{ mt: 1 }}>{t('orderPlacedText')}</Typography>
+
+        {orderId && (
+          <Box sx={{ bgcolor: 'action.hover', borderRadius: 2, py: 1.5, px: 3, display: 'inline-block', mt: 3 }}>
+            <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: 1, display: 'block' }}>
+              {t('orderNumber')}
+            </Typography>
+            <Typography sx={{ fontSize: 24, fontWeight: 800, fontFamily: 'monospace' }}>#{orderId}</Typography>
+          </Box>
+        )}
+
+        <Box sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 2, mt: 4 }}>
+          <Button component={Link} to="/profile" variant="contained">{t('viewOrders')}</Button>
+          <Button component={Link} to="/products" color="inherit">{t('continueShopping')}</Button>
+        </Box>
+      </Container>
+    )
+  }
+
   if (isLoading) {
     return <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}><CircularProgress color="inherit" /></Box>
   }
@@ -49,20 +74,6 @@ export default function Checkout() {
   const items = data?.items ?? []
   const total = data?.cartTotal ?? 0
 
-  if (done) {
-    return (
-       <Container maxWidth="sm" sx={{ py: 10, textAlign: 'center' }}>
-      <CheckCircleOutlinedIcon sx={{ fontSize: 72 }} />
-      <Typography variant="h4" sx={{ mt: 2 }}>{t('orderPlaced')}</Typography>
-      <Typography color="text.secondary" sx={{ mt: 1, mb: 4 }}>{t('orderPlacedText')}</Typography>
-      <Box sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 2 }}>
-        <Button component={Link} to="/profile" variant="contained">{t('viewOrders')}</Button>
-        <Button component={Link} to="/products" color="inherit">{t('continueShopping')}</Button>
-      </Box>
-    </Container>
-    )
-  }
-
   if (items.length === 0) {
     return (
       <Container maxWidth="sm" sx={{ py: 10, textAlign: 'center' }}>
@@ -72,22 +83,22 @@ export default function Checkout() {
     )
   }
 
- const onSubmit = (values) => {
-  setServerError(null)
-  checkout.mutate(values, {
-    onSuccess: (response) => {
-      const payUrl = response?.url ?? response?.response?.url
-      if (values.paymentMethod === 'visa' && payUrl) {
-        window.location.href = payUrl
-        return
-      }
-      setDone(true)
-    },
-    onError: (error) => {
-      setServerError(error.response?.data?.message || t('checkoutFailed'))
-    },
-  })
-}
+  const onSubmit = (values) => {
+    setServerError(null)
+    checkout.mutate(values, {
+      onSuccess: ({ orderId, payUrl }) => {
+        if (values.paymentMethod === 'visa' && payUrl) {
+          window.location.href = payUrl
+          return
+        }
+        setOrderId(orderId)
+        setDone(true)
+      },
+      onError: (error) => {
+        setServerError(error.response?.data?.message || t('checkoutFailed'))
+      },
+    })
+  }
 
   const err = (name) => ({ error: !!errors[name], helperText: errors[name] && t(errors[name].message) })
 
@@ -100,7 +111,6 @@ export default function Checkout() {
         onSubmit={handleSubmit(onSubmit)}
         sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr' }, gap: 4, alignItems: 'start' }}
       >
-     
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Box sx={panel}>
             <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>{t('shippingDetails')}</Typography>
@@ -159,14 +169,14 @@ export default function Checkout() {
           </Box>
         </Box>
 
-       
         <Box sx={{ ...panel, position: { md: 'sticky' }, top: { md: 90 } }}>
           <Typography variant="h6" fontWeight="bold" sx={{ mb: 2 }}>{t('orderSummary')}</Typography>
 
           {items.map((item) => (
             <Box key={item.productId} sx={{ display: 'flex', justifyContent: 'space-between', gap: 2, mb: 1.5 }}>
               <Typography variant="body2" sx={{ minWidth: 0 }}>
-                {item.productName} <Typography component="span" variant="body2" color="text.secondary">× {item.count}</Typography>
+                {item.productName}{' '}
+                <Typography component="span" variant="body2" color="text.secondary">× {item.count}</Typography>
               </Typography>
               <Typography variant="body2" fontWeight="bold">${item.totalPrice ?? item.price * item.count}</Typography>
             </Box>
