@@ -1,4 +1,4 @@
-import styles from './Register.module.css'
+
 import Container from "@mui/material/Container"; 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography"; 
