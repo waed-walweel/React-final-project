@@ -151,7 +151,9 @@ const translations = {
     buyToReview: 'Only customers who purchased this product can write a review.', 
     pending: 'Pending', noOrdersYet: 'You have no orders yet.', accountInfo: 'Account information', 
 
-    orderNumber: 'Order number',
+    orderNumber: 'Order number', 
+
+    darkMode: 'Dark mode', lightMode: 'Light mode',
 
 
   },
@@ -305,7 +307,9 @@ const translations = {
 
     pending: 'قيد المعالجة', noOrdersYet: 'ليس لديك طلبات بعد.', accountInfo: 'معلومات الحساب', 
 
-    orderNumber: 'رقم الطلب',
+    orderNumber: 'رقم الطلب', 
+
+    darkMode: 'الوضع الداكن', lightMode: 'الوضع الفاتح',
   },
 
 }
